@@ -1,0 +1,23 @@
+<ion-header>
+  <ion-toolbar>
+    <ion-title>Paginación Pokémon</ion-title>
+  </ion-toolbar>
+</ion-header>
+
+<ion-content>
+  <div style="display: flex; justify-content: space-between; padding: 16px 8px 8px 8px;">
+    <ion-button (click)="anterior()" [disabled]="offset === 0">Anterior</ion-button>
+    <ion-button (click)="siguiente()" [disabled]="offset + limit >= total">Siguiente</ion-button>
+  </div>
+
+  <ion-list>
+    <ion-item *ngFor="let poke of pokemones">
+      <ion-avatar slot="start">
+        <img [src]="poke.img">
+      </ion-avatar>
+      <ion-label>
+        {{ poke.name | titlecase }}
+      </ion-label>
+    </ion-item>
+  </ion-list>
+</ion-content>
